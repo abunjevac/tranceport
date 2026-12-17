@@ -13,6 +13,9 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
+//go:embed build/appicon.png
+var icon []byte
+
 func main() {
 	app := NewApp()
 
@@ -29,7 +32,7 @@ func main() {
 		OnBeforeClose:    app.beforeClose,
 		OnShutdown:       app.shutdown,
 		Bind:             []any{app},
-		Linux:            &linux.Options{ProgramName: "tranceport"},
+		Linux:            &linux.Options{ProgramName: "tranceport", Icon: icon},
 	})
 	if err != nil {
 		log.Fatal(err)
