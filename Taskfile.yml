@@ -34,6 +34,8 @@ tasks:
 
   dev:
     desc: Run with hot reload
+    env:
+      WAILS_DEV_ALLOWED_HOSTS: wails.localhost # the webview requests assets under this host
     cmds:
       - wails dev -tags {{.LINUX_TAGS}}
 
