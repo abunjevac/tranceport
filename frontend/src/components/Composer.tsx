@@ -86,10 +86,24 @@ export function Composer({ peer, caps, focusTick, notify, onSent }: Props) {
     setSending(false);
   };
 
+  const canSend = !sending && (text.trim() !== '' || files.length > 0);
+
   return (
     <section className="composer">
       <h2>Send to {peer.name}</h2>
-      <textarea ref={textRef} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste text to send…" rows={6} />
+      <textarea
+        ref={textRef}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && canSend) {
+            e.preventDefault();
+            send();
+          }
+        }}
+        placeholder="Type or paste text to send… (Ctrl+Enter to send)"
+        rows={6}
+      />
       <div className="dropzone" style={{ ['--wails-drop-target' as string]: 'drop' }}>
         <p>Drop files here</p>
         <div className="row">
@@ -119,7 +133,7 @@ export function Composer({ peer, caps, focusTick, notify, onSent }: Props) {
         </ul>
       )}
       <div className="row">
-        <button type="button" className="primary" disabled={sending || (!text.trim() && files.length === 0)} onClick={send}>
+        <button type="button" className="primary" disabled={!canSend} onClick={send}>
           Send
         </button>
       </div>
