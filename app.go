@@ -212,7 +212,7 @@ func (a *App) GetState() State {
 
 	for _, p := range a.st.Peers() {
 		_, near := seen[p.ID]
-		s.Peers = append(s.Peers, PeerView{ID: p.ID, Name: p.Name, Fingerprint: identity.FormatFingerprint(p.ID), Addrs: p.Addrs, Nearby: near})
+		s.Peers = append(s.Peers, PeerView{ID: p.ID, Name: p.Name, Fingerprint: identity.FormatFingerprint(p.ID), Addrs: p.Addrs, Nearby: near || a.node.Reachable(p.ID)})
 
 		delete(seen, p.ID)
 	}

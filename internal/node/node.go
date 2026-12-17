@@ -47,6 +47,7 @@ type Node struct {
 	outgoing map[string]*OutPair // initiator side
 	active   map[string]struct{} // in-flight incoming uploads (peer+id)
 	cancels  map[string]context.CancelFunc
+	reached  map[string]bool // peers whose last probe succeeded
 }
 
 func New(id *identity.Identity, st *store.Store, hooks Hooks) *Node {
@@ -57,6 +58,7 @@ func New(id *identity.Identity, st *store.Store, hooks Hooks) *Node {
 		pairLim:       newLimiter(30, 10),
 		sessions:      map[string]*session{},
 		outgoing:      map[string]*OutPair{},
+		reached:       map[string]bool{},
 		active:        map[string]struct{}{},
 		cancels:       map[string]context.CancelFunc{},
 	}

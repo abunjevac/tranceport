@@ -201,6 +201,7 @@ func (n *Node) resolve(ctx context.Context, p store.Peer) (string, error) {
 		r := <-ch
 
 		if r.err == nil {
+			n.setReached(p.ID, true)
 			n.promoteAddr(p, r.addr)
 
 			return r.addr, nil
@@ -209,7 +210,16 @@ func (n *Node) resolve(ctx context.Context, p store.Peer) (string, error) {
 		errs = append(errs, fmt.Sprintf("%s: %v", r.addr, r.err))
 	}
 
+	n.setReached(p.ID, false)
+
 	return "", fmt.Errorf("cannot reach %s (%s). %s", p.Name, strings.Join(errs, "; "), reachHint)
+}
+
+func (n *Node) setReached(peerID string, ok bool) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+
+	n.reached[peerID] = ok
 }
 
 func dedupe(in []string) []string {
@@ -251,6 +261,14 @@ func (n *Node) Ping(ctx context.Context, peerID string) (string, error) {
 	}
 
 	return n.resolve(ctx, p)
+}
+
+// Reachable reports whether the last probe of a paired peer succeeded.
+func (n *Node) Reachable(peerID string) bool {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+
+	return n.reached[peerID]
 }
 
 // AddPeerAddr adds a manual address hint to a paired peer.

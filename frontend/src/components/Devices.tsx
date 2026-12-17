@@ -37,7 +37,7 @@ export function Devices({ state, unread, selectedId, onSelect, onChanged, notify
         {state.peers.map((p, i) => (
           <li key={p.id} className={p.id === selectedId ? 'selected' : ''}>
             <button type="button" className="device" onClick={() => onSelect(p.id)}>
-              <span className={p.nearby ? 'dot on' : 'dot'} title={p.nearby ? 'visible on the network' : 'not seen via discovery'} />
+              <span className={p.nearby ? 'dot on' : 'dot'} title={p.nearby ? 'visible or reachable' : 'not seen or reachable'} />
               {p.name}
               {unread[p.id] > 0 && <span className="count">{unread[p.id]}</span>}
             </button>
