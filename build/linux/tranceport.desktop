@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tranceport
+Comment=Send text and files between your own devices
+Exec=@EXEC@
+Icon=tranceport
+Terminal=false
+Categories=Network;FileTransfer;
+StartupWMClass=tranceport
