@@ -319,3 +319,47 @@ form {
 .item.unread {
   border-left: 3px solid var(--accent);
 }
+
+.caps {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.cap .mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.cap .status {
+  margin-left: auto;
+  font-size: 12px;
+}
+.cap.yes .mark {
+  background: color-mix(in srgb, var(--ok) 20%, transparent);
+  color: var(--ok);
+}
+.cap.yes .status {
+  color: var(--ok);
+}
+.cap.no .mark {
+  background: color-mix(in srgb, var(--danger) 20%, transparent);
+  color: var(--danger);
+}
+.cap.no .status {
+  color: var(--muted);
+}

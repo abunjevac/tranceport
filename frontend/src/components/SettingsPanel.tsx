@@ -80,11 +80,23 @@ export function SettingsPanel({ state, fontScale, onChanged, notify }: Props) {
       <p className="muted small">Data folder: {state.dataDir}</p>
       <h3>Clipboard support ({caps.platform})</h3>
       <ul className="caps">
-        <li>Copy text: supported</li>
-        <li>Paste files from file manager: {caps.readFiles ? 'supported' : 'not available'}</li>
-        <li>Copy received files to file manager: {caps.writeFiles ? 'supported' : 'not available'}</li>
+        <CapRow ok label="Copy text" />
+        <CapRow ok={caps.readFiles} label="Paste files from file manager" />
+        <CapRow ok={caps.writeFiles} label="Copy received files to file manager" />
       </ul>
       <p className="muted small">{caps.note}</p>
     </section>
+  );
+}
+
+function CapRow({ ok, label }: { ok: boolean; label: string }) {
+  return (
+    <li className={ok ? 'cap yes' : 'cap no'}>
+      <span className="mark" aria-hidden="true">
+        {ok ? '✓' : '✗'}
+      </span>
+      <span>{label}</span>
+      <span className="status">{ok ? 'supported' : 'not available'}</span>
+    </li>
   );
 }
