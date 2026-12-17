@@ -55,4 +55,6 @@ export function SendText(arg1:string,arg2:string):Promise<void>;
 
 export function SetFocused(arg1:boolean):Promise<void>;
 
+export function SetFontScale(arg1:number):Promise<void>;
+
 export function ShowInFolder(arg1:string):Promise<void>;

@@ -7,11 +7,13 @@ import { Devices } from './components/Devices';
 import { PairingDialog } from './components/PairingDialog';
 import { SettingsPanel } from './components/SettingsPanel';
 import { useAppState } from './useAppState';
+import { useFontScale } from './useFontScale';
 
 type Tab = 'send' | 'activity' | 'settings';
 
 export function App() {
   const { state, progress, refresh } = useAppState();
+  const fontScale = useFontScale(state?.settings);
   const [tab, setTab] = useState<Tab>('send');
   const [selected, setSelected] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
@@ -109,7 +111,7 @@ export function App() {
           <Composer peer={peer} focusTick={focusTick} caps={state.clipboard} notify={notify} onSent={() => setTab('activity')} />
         )}
         {tab === 'activity' && <Activity state={state} progress={progress} notify={notify} onReply={reply} />}
-        {tab === 'settings' && <SettingsPanel state={state} onChanged={refresh} notify={notify} />}
+        {tab === 'settings' && <SettingsPanel state={state} fontScale={fontScale} onChanged={refresh} notify={notify} />}
       </main>
     </div>
   );

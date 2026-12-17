@@ -106,6 +106,10 @@ export function SetFocused(arg1) {
   return window['go']['main']['App']['SetFocused'](arg1);
 }
 
+export function SetFontScale(arg1) {
+  return window['go']['main']['App']['SetFontScale'](arg1);
+}
+
 export function ShowInFolder(arg1) {
   return window['go']['main']['App']['ShowInFolder'](arg1);
 }

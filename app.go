@@ -87,6 +87,8 @@ type State struct {
 const (
 	appName      = "tranceport"
 	previewRunes = 100
+	minFontScale = 50
+	maxFontScale = 300
 )
 
 // envDataDir overrides the data directory so a second instance can run on the same machine.
@@ -235,8 +237,32 @@ func (a *App) SaveSettings(name, receiveDir string, port int) error {
 		return fmt.Errorf("create-receive-dir: %w", err)
 	}
 
-	if err := a.st.SetSettings(store.Settings{Name: name, Port: port, ReceiveDir: receiveDir}); err != nil {
+	set := a.st.Settings()
+
+	set.Name, set.Port, set.ReceiveDir = name, port, receiveDir
+
+	if err := a.st.SetSettings(set); err != nil {
 		return fmt.Errorf("save-settings: %w", err)
+	}
+
+	return nil
+}
+
+// SetFontScale stores the UI zoom in percent.
+func (a *App) SetFontScale(percent int) error {
+	if err := a.ready(); err != nil {
+		return err
+	}
+
+	if percent < minFontScale || percent > maxFontScale {
+		return fmt.Errorf("font scale must be between %d and %d percent", minFontScale, maxFontScale)
+	}
+
+	set := a.st.Settings()
+	set.FontScale = percent
+
+	if err := a.st.SetSettings(set); err != nil {
+		return fmt.Errorf("save-font-scale: %w", err)
 	}
 
 	return nil

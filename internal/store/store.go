@@ -55,6 +55,7 @@ type Settings struct {
 	Name       string `json:"name"`
 	Port       int    `json:"port"`
 	ReceiveDir string `json:"receiveDir"`
+	FontScale  int    `json:"fontScale,omitempty"` // ui zoom in percent, 0 means 100
 }
 
 type data struct {

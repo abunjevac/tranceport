@@ -1,14 +1,16 @@
 import { useState } from 'react';
 
 import { type AppState, api, errText } from '../api';
+import { MAX_SCALE, MIN_SCALE } from '../useFontScale';
 
 interface Props {
   state: AppState;
+  fontScale: { scale: number; change: (percent: number) => void };
   onChanged: () => void;
   notify: (msg: string) => void;
 }
 
-export function SettingsPanel({ state, onChanged, notify }: Props) {
+export function SettingsPanel({ state, fontScale, onChanged, notify }: Props) {
   const [name, setName] = useState(state.settings.name);
   const [dir, setDir] = useState(state.settings.receiveDir);
   const [port, setPort] = useState(String(state.settings.port));
@@ -58,6 +60,20 @@ export function SettingsPanel({ state, onChanged, notify }: Props) {
           Save
         </button>
       </div>
+      <h3>Text size</h3>
+      <div className="row">
+        <button type="button" disabled={fontScale.scale <= MIN_SCALE} onClick={() => fontScale.change(fontScale.scale - 10)}>
+          Smaller
+        </button>
+        <span>{fontScale.scale}%</span>
+        <button type="button" disabled={fontScale.scale >= MAX_SCALE} onClick={() => fontScale.change(fontScale.scale + 10)}>
+          Larger
+        </button>
+        <button type="button" onClick={() => fontScale.change(100)}>
+          Reset
+        </button>
+      </div>
+      <p className="muted small">Also Ctrl + / Ctrl − / Ctrl 0 and Ctrl + mouse wheel.</p>
       <h3>This device</h3>
       <p className="muted small">Fingerprint (SHA-256 of public key)</p>
       <code className="fp">{state.self.fingerprint}</code>

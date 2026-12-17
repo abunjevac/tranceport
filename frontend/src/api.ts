@@ -2,6 +2,7 @@ export interface Settings {
   name: string;
   port: number;
   receiveDir: string;
+  fontScale?: number; // ui zoom in percent, absent means 100
 }
 
 export interface PeerView {
@@ -105,6 +106,7 @@ interface Bindings {
   ShowInFolder(id: string): Promise<void>;
   SetFocused(focused: boolean): Promise<void>;
   MarkRead(): Promise<void>;
+  SetFontScale(percent: number): Promise<void>;
 }
 
 interface WailsWindow {
