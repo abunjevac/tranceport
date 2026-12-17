@@ -9,6 +9,8 @@ export function Cancel(arg1:string):Promise<void>;
 
 export function ChooseDirectory():Promise<string>;
 
+export function ClearItems():Promise<void>;
+
 export function ClipboardFiles():Promise<Array<string>>;
 
 export function ClosePairing():Promise<void>;

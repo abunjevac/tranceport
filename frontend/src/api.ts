@@ -100,6 +100,7 @@ interface Bindings {
   Retry(id: string): Promise<void>;
   Cancel(id: string): Promise<void>;
   DeleteItem(id: string, dir: string): Promise<void>;
+  ClearItems(): Promise<void>;
   CopyText(id: string): Promise<void>;
   CopyFiles(ids: string[]): Promise<void>;
   ClipboardFiles(): Promise<string[]>;

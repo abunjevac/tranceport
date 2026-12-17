@@ -363,3 +363,19 @@ form {
 .cap.no .status {
   color: var(--muted);
 }
+
+.confirm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--danger) 14%, var(--panel));
+}
+.confirm-bar .row {
+  margin: 0;
+}

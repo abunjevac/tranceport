@@ -136,3 +136,36 @@ func TestMovePeer(t *testing.T) {
 		t.Fatalf("order after reopen: got %s", got)
 	}
 }
+
+func TestClearItems(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.json")
+
+	s, err := Open(path, Settings{Name: "n", Port: 48200, ReceiveDir: "/r"})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, it := range []Item{
+		{ID: "done", PeerID: "p1", Dir: DirIn, Status: StatusDone},
+		{ID: "failed", PeerID: "p1", Dir: DirOut, Status: StatusFailed},
+		{ID: "live", PeerID: "p1", Dir: DirOut, Status: StatusSending},
+	} {
+		if err = s.PutItem(it); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	if err = s.ClearItems(); err != nil {
+		t.Fatal(err)
+	}
+
+	s2, err := Open(path, Settings{})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	got := s2.Items()
+	if len(got) != 1 || got[0].ID != "live" {
+		t.Fatalf("items after clear = %+v, want only in-flight item", got)
+	}
+}

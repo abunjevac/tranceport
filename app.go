@@ -472,6 +472,21 @@ func (a *App) DeleteItem(id, dir string) error {
 	return nil
 }
 
+// ClearItems removes all finished inbox/outbox records (never saved files).
+func (a *App) ClearItems() error {
+	if err := a.ready(); err != nil {
+		return err
+	}
+
+	if err := a.st.ClearItems(); err != nil {
+		return fmt.Errorf("clear-items: %w", err)
+	}
+
+	runtime.EventsEmit(a.ctx, "changed")
+
+	return nil
+}
+
 func (a *App) CopyText(id string) error {
 	if err := a.ready(); err != nil {
 		return err

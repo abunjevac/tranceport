@@ -14,6 +14,10 @@ export function ChooseDirectory() {
   return window['go']['main']['App']['ChooseDirectory']();
 }
 
+export function ClearItems() {
+  return window['go']['main']['App']['ClearItems']();
+}
+
 export function ClipboardFiles() {
   return window['go']['main']['App']['ClipboardFiles']();
 }

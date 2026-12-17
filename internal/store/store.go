@@ -355,6 +355,31 @@ func (s *Store) DeleteItem(id, dir string) error {
 	return nil
 }
 
+// ClearItems removes every item that is not in flight (sending or pending).
+func (s *Store) ClearItems() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	old := s.d.Items
+
+	var kept []Item
+
+	for _, it := range old {
+		if it.Status == StatusSending || it.Status == StatusPending {
+			kept = append(kept, it)
+		}
+	}
+
+	s.d.Items = kept
+	if err := s.saveLocked(); err != nil {
+		s.d.Items = old
+
+		return err
+	}
+
+	return nil
+}
+
 func (s *Store) applyDefaults(defaults Settings) {
 	if s.d.Settings.Name == "" {
 		s.d.Settings.Name = defaults.Name

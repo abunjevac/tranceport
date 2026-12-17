@@ -13,6 +13,7 @@ interface Props {
 
 export function Activity({ state, progress, notify, onReply }: Props) {
   const [picked, setPicked] = useState<string[]>([]);
+  const [confirmClear, setConfirmClear] = useState(false);
   const items = [...(state.items ?? [])].sort((a, b) => b.time.localeCompare(a.time));
   const caps = state.clipboard;
 
@@ -34,6 +35,9 @@ export function Activity({ state, progress, notify, onReply }: Props) {
     <section className="activity">
       <div className="row between">
         <h2>Activity</h2>
+        <button type="button" disabled={items.length === 0 || confirmClear} onClick={() => setConfirmClear(true)}>
+          Clear all
+        </button>
         <button
           type="button"
           disabled={!caps.writeFiles || picked.length === 0}
@@ -43,6 +47,26 @@ export function Activity({ state, progress, notify, onReply }: Props) {
           Copy files ({picked.length})
         </button>
       </div>
+      {confirmClear && (
+        <div className="confirm-bar" role="alert">
+          <span>Remove all activity? Saved files stay on disk.</span>
+          <span className="row">
+            <button
+              type="button"
+              className="danger"
+              onClick={() => {
+                setConfirmClear(false);
+                run(() => api.ClearItems(), 'Activity cleared');
+              }}
+            >
+              Yes, clear
+            </button>
+            <button type="button" onClick={() => setConfirmClear(false)}>
+              Cancel
+            </button>
+          </span>
+        </div>
+      )}
       {items.length === 0 && <p className="muted">Nothing yet.</p>}
       <ul className="items">
         {items.map((it) => (
