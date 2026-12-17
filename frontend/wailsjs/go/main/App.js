@@ -42,6 +42,10 @@ export function GetState() {
   return window['go']['main']['App']['GetState']();
 }
 
+export function MarkRead() {
+  return window['go']['main']['App']['MarkRead']();
+}
+
 export function OpenFile(arg1) {
   return window['go']['main']['App']['OpenFile'](arg1);
 }
@@ -96,6 +100,10 @@ export function SendFiles(arg1, arg2) {
 
 export function SendText(arg1, arg2) {
   return window['go']['main']['App']['SendText'](arg1, arg2);
+}
+
+export function SetFocused(arg1) {
+  return window['go']['main']['App']['SetFocused'](arg1);
 }
 
 export function ShowInFolder(arg1) {

@@ -31,6 +31,7 @@ export interface Item {
   status: 'pending' | 'sending' | 'done' | 'failed' | 'canceled';
   error?: string;
   time: string;
+  unread?: boolean;
 }
 
 export interface IncomingView {
@@ -102,6 +103,8 @@ interface Bindings {
   ClipboardFiles(): Promise<string[]>;
   OpenFile(id: string): Promise<void>;
   ShowInFolder(id: string): Promise<void>;
+  SetFocused(focused: boolean): Promise<void>;
+  MarkRead(): Promise<void>;
 }
 
 interface WailsWindow {

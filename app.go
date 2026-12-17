@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"tranceport/internal/clip"
 	"tranceport/internal/discovery"
 	"tranceport/internal/identity"
@@ -17,6 +18,7 @@ import (
 	"tranceport/internal/osopen"
 	"tranceport/internal/store"
 
+	"github.com/gen2brain/beeep"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
@@ -34,6 +36,7 @@ type App struct {
 
 	mu        sync.Mutex
 	listenErr string
+	focused   atomic.Bool // whether the window has focus, reported by the UI
 }
 
 // NewApp creates the app; all heavy initialization happens in startup.
@@ -80,6 +83,11 @@ type State struct {
 	ListenErr string           `json:"listenError"`
 	DataDir   string           `json:"dataDir"`
 }
+
+const (
+	appName      = "tranceport"
+	previewRunes = 100
+)
 
 // envDataDir overrides the data directory so a second instance can run on the same machine.
 
@@ -498,6 +506,27 @@ func (a *App) ShowInFolder(id string) error {
 	return osopen.Reveal(it.Path)
 }
 
+// SetFocused records whether the window has focus; system notifications are skipped while it does.
+func (a *App) SetFocused(focused bool) { a.focused.Store(focused) }
+
+// MarkRead clears the unread flag on all incoming items.
+func (a *App) MarkRead() error {
+	if err := a.ready(); err != nil {
+		return err
+	}
+
+	changed, err := a.st.MarkAllRead()
+	if err != nil {
+		return fmt.Errorf("mark-read: %w", err)
+	}
+
+	if changed {
+		runtime.EventsEmit(a.ctx, "changed")
+	}
+
+	return nil
+}
+
 func (a *App) startup(ctx context.Context) {
 	a.ctx, a.stop = context.WithCancel(ctx)
 
@@ -512,6 +541,8 @@ func (a *App) startup(ctx context.Context) {
 }
 
 func (a *App) init() error {
+	beeep.AppName = appName
+
 	dir, err := dataDir()
 	if err != nil {
 		return err
@@ -530,6 +561,7 @@ func (a *App) init() error {
 	hooks := node.Hooks{
 		Changed:  func() { runtime.EventsEmit(a.ctx, "changed") },
 		Progress: func(id string, done, total int64) { runtime.EventsEmit(a.ctx, "progress", id, done, total) },
+		Received: a.notifyReceived,
 	}
 
 	a.node = node.New(a.id, a.st, hooks)
@@ -545,6 +577,34 @@ func (a *App) init() error {
 	}
 
 	return nil
+}
+
+func (a *App) notifyReceived(it store.Item) {
+	if a.focused.Load() {
+		return
+	}
+
+	body := it.PeerName + " sent " + it.Name
+	if it.Kind == store.KindText {
+		body = it.PeerName + ": " + preview(it.Text)
+	}
+
+	go func() {
+		if err := beeep.Notify(appName, body, ""); err != nil {
+			log.Printf("notify: %v", err)
+		}
+	}()
+}
+
+// preview shortens text to one line of at most previewRunes runes for a notification.
+func preview(s string) string {
+	s = strings.Join(strings.Fields(s), " ")
+
+	if r := []rune(s); len(r) > previewRunes {
+		return string(r[:previewRunes]) + "…"
+	}
+
+	return s
 }
 
 func (a *App) setListenErr(s string) {

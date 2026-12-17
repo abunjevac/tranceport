@@ -25,6 +25,7 @@ const (
 type Hooks struct {
 	Changed  func()
 	Progress func(id string, done, total int64)
+	Received func(it store.Item) // an incoming item was durably saved
 }
 
 type Node struct {
@@ -148,6 +149,12 @@ func (n *Node) Close() {
 func (n *Node) changed() {
 	if n.hooks.Changed != nil {
 		n.hooks.Changed()
+	}
+}
+
+func (n *Node) received(it store.Item) {
+	if n.hooks.Received != nil {
+		n.hooks.Received(it)
 	}
 }
 

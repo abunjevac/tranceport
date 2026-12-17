@@ -8,9 +8,10 @@ interface Props {
   state: AppState;
   progress: Progress;
   notify: (msg: string) => void;
+  onReply: (peerId: string) => void;
 }
 
-export function Activity({ state, progress, notify }: Props) {
+export function Activity({ state, progress, notify, onReply }: Props) {
   const [picked, setPicked] = useState<string[]>([]);
   const items = [...(state.items ?? [])].sort((a, b) => b.time.localeCompare(a.time));
   const caps = state.clipboard;
@@ -52,6 +53,8 @@ export function Activity({ state, progress, notify }: Props) {
             picked={picked.includes(it.id)}
             onToggle={() => toggle(it.id)}
             canCopyFiles={caps.writeFiles}
+            canReply={state.peers.some((p) => p.id === it.peerId)}
+            onReply={() => onReply(it.peerId)}
             run={run}
           />
         ))}
@@ -66,16 +69,18 @@ interface RowProps {
   picked: boolean;
   onToggle: () => void;
   canCopyFiles: boolean;
+  canReply: boolean;
+  onReply: () => void;
   run: (fn: () => Promise<unknown>, ok?: string) => Promise<void>;
 }
 
-function Row({ it, prog, picked, onToggle, canCopyFiles, run }: RowProps) {
+function Row({ it, prog, picked, onToggle, canCopyFiles, canReply, onReply, run }: RowProps) {
   const incoming = it.dir === 'in';
   const active = it.status === 'sending' || it.status === 'pending';
   const pct = prog && prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
 
   return (
-    <li className={`item ${it.status}`}>
+    <li className={`item ${it.status}${it.unread ? ' unread' : ''}`}>
       <div className="item-head">
         {incoming && it.kind === 'file' && it.status === 'done' && canCopyFiles && (
           <input type="checkbox" checked={picked} onChange={onToggle} aria-label="select file" />
@@ -95,6 +100,11 @@ function Row({ it, prog, picked, onToggle, canCopyFiles, run }: RowProps) {
       )}
       {it.error && <div className="error-text">{it.error}</div>}
       <div className="row-actions">
+        {incoming && canReply && (
+          <button type="button" onClick={onReply}>
+            Reply
+          </button>
+        )}
         {incoming && it.kind === 'text' && (
           <button type="button" onClick={() => run(() => api.CopyText(it.id), 'Text copied')}>
             Copy text

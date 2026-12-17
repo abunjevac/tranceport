@@ -227,6 +227,7 @@ export namespace store {
 	    error?: string;
 	    // Go type: time
 	    time: any;
+	    unread?: boolean;
 	
 	    static createFrom(source: any = {}) {
 	        return new Item(source);
@@ -247,6 +248,7 @@ export namespace store {
 	        this.status = source["status"];
 	        this.error = source["error"];
 	        this.time = this.convertValues(source["time"], null);
+	        this.unread = source["unread"];
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {

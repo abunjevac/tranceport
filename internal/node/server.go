@@ -176,7 +176,7 @@ func (n *Node) handleText(w http.ResponseWriter, r *http.Request) {
 
 	it := store.Item{
 		ID: req.ID, PeerID: fp, PeerName: peer.Name, Dir: store.DirIn, Kind: store.KindText,
-		Text: req.Text, Size: int64(len(req.Text)), Status: store.StatusDone, Time: time.Now(),
+		Text: req.Text, Size: int64(len(req.Text)), Status: store.StatusDone, Time: time.Now(), Unread: true,
 	}
 	if err := n.st.PutItem(it); err != nil { // durable before ack
 		writeErr(w, 500, "could not save message")
@@ -186,6 +186,7 @@ func (n *Node) handleText(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, 200, map[string]string{statusKey: "stored"})
 	n.changed()
+	n.received(it)
 }
 
 // fileReq is a validated incoming file upload request.
@@ -350,7 +351,7 @@ func (n *Node) commitFile(w http.ResponseWriter, fp string, fr fileReq, tmp stri
 
 	it := store.Item{
 		ID: fr.id, PeerID: fp, PeerName: peer.Name, Dir: store.DirIn, Kind: store.KindFile,
-		Name: filepath.Base(final), Size: fr.size, SHA256: fr.sum, Path: final, Status: store.StatusDone, Time: time.Now(),
+		Name: filepath.Base(final), Size: fr.size, SHA256: fr.sum, Path: final, Status: store.StatusDone, Time: time.Now(), Unread: true,
 	}
 	if err = n.st.PutItem(it); err != nil {
 		os.Remove(final)
@@ -361,6 +362,7 @@ func (n *Node) commitFile(w http.ResponseWriter, fp string, fr fileReq, tmp stri
 
 	writeJSON(w, http.StatusOK, map[string]string{statusKey: "stored"})
 	n.changed()
+	n.received(it)
 }
 
 type progressWriter struct {

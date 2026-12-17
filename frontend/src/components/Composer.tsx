@@ -6,11 +6,12 @@ import { baseName } from '../format';
 interface Props {
   peer: PeerView | null;
   caps: ClipboardCaps;
+  focusTick: number;
   notify: (msg: string) => void;
   onSent: () => void;
 }
 
-export function Composer({ peer, caps, notify, onSent }: Props) {
+export function Composer({ peer, caps, focusTick, notify, onSent }: Props) {
   const [text, setText] = useState('');
   const [files, setFiles] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
@@ -52,6 +53,12 @@ export function Composer({ peer, caps, notify, onSent }: Props) {
 
     return () => window.removeEventListener('keydown', h);
   }, [caps.readFiles]);
+
+  useEffect(() => {
+    if (focusTick > 0) {
+      textRef.current?.focus();
+    }
+  }, [focusTick]);
 
   if (!peer) {
     return <p className="muted">Pair a device first, then pick it in the sidebar.</p>;

@@ -48,6 +48,7 @@ type Item struct {
 	Status   string    `json:"status"`
 	Error    string    `json:"error,omitempty"`
 	Time     time.Time `json:"time"`
+	Unread   bool      `json:"unread,omitempty"` // incoming item not yet seen in the UI
 }
 
 type Settings struct {
@@ -266,6 +267,34 @@ func (s *Store) PutItem(it Item) error {
 	}
 
 	return nil
+}
+
+// MarkAllRead clears the unread flag on every item and reports whether any item changed.
+func (s *Store) MarkAllRead() (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	old := append([]Item(nil), s.d.Items...)
+	changed := false
+
+	for i := range s.d.Items {
+		if s.d.Items[i].Unread {
+			s.d.Items[i].Unread = false
+			changed = true
+		}
+	}
+
+	if !changed {
+		return false, nil
+	}
+
+	if err := s.saveLocked(); err != nil {
+		s.d.Items = old
+
+		return false, err
+	}
+
+	return true, nil
 }
 
 func (s *Store) DeleteItem(id, dir string) error {

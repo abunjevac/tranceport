@@ -23,6 +23,8 @@ export function Forget(arg1:string):Promise<void>;
 
 export function GetState():Promise<main.State>;
 
+export function MarkRead():Promise<void>;
+
 export function OpenFile(arg1:string):Promise<void>;
 
 export function OpenPairing():Promise<void>;
@@ -50,5 +52,7 @@ export function SaveSettings(arg1:string,arg2:string,arg3:number):Promise<void>;
 export function SendFiles(arg1:string,arg2:Array<string>):Promise<void>;
 
 export function SendText(arg1:string,arg2:string):Promise<void>;
+
+export function SetFocused(arg1:boolean):Promise<void>;
 
 export function ShowInFolder(arg1:string):Promise<void>;

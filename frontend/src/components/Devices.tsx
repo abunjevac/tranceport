@@ -5,12 +5,13 @@ import { type AppState, api, errText } from '../api';
 interface Props {
   state: AppState;
   selectedId: string | null;
+  unread: Record<string, number>;
   onSelect: (id: string) => void;
   onChanged: () => void;
   notify: (msg: string) => void;
 }
 
-export function Devices({ state, selectedId, onSelect, onChanged, notify }: Props) {
+export function Devices({ state, unread, selectedId, onSelect, onChanged, notify }: Props) {
   const [addrFor, setAddrFor] = useState<string | null>(null);
   const [addr, setAddr] = useState('');
 
@@ -38,6 +39,7 @@ export function Devices({ state, selectedId, onSelect, onChanged, notify }: Prop
             <button type="button" className="device" onClick={() => onSelect(p.id)}>
               <span className={p.nearby ? 'dot on' : 'dot'} title={p.nearby ? 'visible on the network' : 'not seen via discovery'} />
               {p.name}
+              {unread[p.id] > 0 && <span className="count">{unread[p.id]}</span>}
             </button>
             <div className="row-actions">
               <button type="button" onClick={() => run(async () => notify(`Reachable at ${await api.Ping(p.id)}`))}>
