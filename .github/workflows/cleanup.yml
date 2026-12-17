@@ -1,0 +1,29 @@
+name: cleanup
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+env:
+  KEEP: 2
+
+jobs:
+  cleanup-runs:
+    name: delete old workflow runs
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - name: Delete all but the latest completed runs of each workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow_id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows" --jq '.workflows[].id'); do
+            gh run list --repo "$GITHUB_REPOSITORY" --workflow "$workflow_id" --status completed --limit 1000 --json databaseId --jq '.[].databaseId' \
+              | tail -n +$((KEEP + 1)) \
+              | while read -r run_id; do
+                  echo "Deleting run $run_id (workflow $workflow_id)"
+                  gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$run_id"
+                done
+          done
