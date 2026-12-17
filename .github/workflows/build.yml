@@ -70,3 +70,26 @@ jobs:
           name: tranceport-${{ matrix.name }}
           path: ${{ matrix.name == 'macos' && 'build/bin/tranceport-macos.zip' || matrix.artifact }}
           if-no-files-found: error
+
+  release:
+    name: release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Name assets per platform
+        run: |
+          mv dist/tranceport dist/tranceport-linux-amd64
+          mv dist/tranceport.exe dist/tranceport-windows-amd64.exe
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
