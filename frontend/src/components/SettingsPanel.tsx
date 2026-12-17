@@ -29,62 +29,71 @@ export function SettingsPanel({ state, fontScale, onChanged, notify }: Props) {
   return (
     <section className="settings">
       <h2>Settings</h2>
-      <label>
-        Device name
-        <input value={name} onChange={(e) => setName(e.target.value)} />
-      </label>
-      <label>
-        Listen port (restart required)
-        <input value={port} onChange={(e) => setPort(e.target.value)} inputMode="numeric" />
-      </label>
-      <label>
-        Received files folder
-        <div className="row">
-          <input value={dir} onChange={(e) => setDir(e.target.value)} />
-          <button
-            type="button"
-            onClick={async () => {
-              const d = await api.ChooseDirectory();
+      <div className="card">
+        <h3>General</h3>
+        <label>
+          Device name
+          <input value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label>
+          Listen port (restart required)
+          <input value={port} onChange={(e) => setPort(e.target.value)} inputMode="numeric" />
+        </label>
+        <label>
+          Received files folder
+          <div className="row">
+            <input value={dir} onChange={(e) => setDir(e.target.value)} />
+            <button
+              type="button"
+              onClick={async () => {
+                const d = await api.ChooseDirectory();
 
-              if (d) {
-                setDir(d);
-              }
-            }}
-          >
-            Browse…
+                if (d) {
+                  setDir(d);
+                }
+              }}
+            >
+              Browse…
+            </button>
+          </div>
+        </label>
+        <div className="row">
+          <button type="button" className="primary" onClick={save}>
+            Save
           </button>
         </div>
-      </label>
-      <div className="row">
-        <button type="button" className="primary" onClick={save}>
-          Save
-        </button>
       </div>
-      <h3>Text size</h3>
-      <div className="row">
-        <button type="button" disabled={fontScale.scale <= MIN_SCALE} onClick={() => fontScale.change(fontScale.scale - 10)}>
-          Smaller
-        </button>
-        <span>{fontScale.scale}%</span>
-        <button type="button" disabled={fontScale.scale >= MAX_SCALE} onClick={() => fontScale.change(fontScale.scale + 10)}>
-          Larger
-        </button>
-        <button type="button" onClick={() => fontScale.change(100)}>
-          Reset
-        </button>
+      <div className="card">
+        <h3>Text size</h3>
+        <div className="row">
+          <button type="button" disabled={fontScale.scale <= MIN_SCALE} onClick={() => fontScale.change(fontScale.scale - 10)}>
+            Smaller
+          </button>
+          <span>{fontScale.scale}%</span>
+          <button type="button" disabled={fontScale.scale >= MAX_SCALE} onClick={() => fontScale.change(fontScale.scale + 10)}>
+            Larger
+          </button>
+          <button type="button" onClick={() => fontScale.change(100)}>
+            Reset
+          </button>
+        </div>
+        <p className="muted small">Also Ctrl + / Ctrl − / Ctrl 0 and Ctrl + mouse wheel.</p>
       </div>
-      <p className="muted small">Also Ctrl + / Ctrl − / Ctrl 0 and Ctrl + mouse wheel.</p>
-      <h3>This device</h3>
-      <p className="muted small">Fingerprint (SHA-256 of public key)</p>
-      <code className="fp">{state.self.fingerprint}</code>
-      <p className="muted small">Data folder: {state.dataDir}</p>
-      <h3>Clipboard support ({caps.platform})</h3>
-      <ul className="caps">
-        <CapRow ok label="Copy text" />
-        <CapRow ok={caps.readFiles} label="Paste files from file manager" />
-        <CapRow ok={caps.writeFiles} label="Copy received files to file manager" />
-      </ul>
-      <p className="muted small">{caps.note}</p>
+      <div className="card">
+        <h3>This device</h3>
+        <p className="muted small">Fingerprint (SHA-256 of public key)</p>
+        <code className="fp">{state.self.fingerprint}</code>
+        <p className="muted small">Data folder: {state.dataDir}</p>
+      </div>
+      <div className="card">
+        <h3>Clipboard support ({caps.platform})</h3>
+        <ul className="caps">
+          <CapRow ok label="Copy text" />
+          <CapRow ok={caps.readFiles} label="Paste files from file manager" />
+          <CapRow ok={caps.writeFiles} label="Copy received files to file manager" />
+        </ul>
+        <p className="muted small">{caps.note}</p>
+      </div>
     </section>
   );
 }
