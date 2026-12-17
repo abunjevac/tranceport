@@ -89,6 +89,8 @@ const (
 	previewRunes = 100
 	minFontScale = 50
 	maxFontScale = 300
+	minWinWidth  = 760 // matches MinWidth in main.go
+	minWinHeight = 560 // matches MinHeight in main.go
 )
 
 // envDataDir overrides the data directory so a second instance can run on the same machine.
@@ -578,9 +580,45 @@ func (a *App) startup(ctx context.Context) {
 		a.setListenErr(err.Error())
 	}
 
+	a.restoreWindowSize()
+
 	runtime.OnFileDrop(ctx, func(_, _ int, paths []string) {
 		runtime.EventsEmit(ctx, "files-dropped", paths)
 	})
+}
+
+// beforeClose stores the window size so the next start restores it; it never blocks closing.
+func (a *App) beforeClose(ctx context.Context) bool {
+	if a.st == nil {
+		return false
+	}
+
+	w, h := runtime.WindowGetSize(ctx)
+	if w < minWinWidth || h < minWinHeight {
+		return false // minimised or not laid out, keep the previous size
+	}
+
+	set := a.st.Settings()
+	set.WinWidth, set.WinHeight = w, h
+
+	if err := a.st.SetSettings(set); err != nil {
+		log.Printf("save-window-size: %v", err)
+	}
+
+	return false
+}
+
+func (a *App) restoreWindowSize() {
+	if a.st == nil {
+		return
+	}
+
+	set := a.st.Settings()
+	if set.WinWidth < minWinWidth || set.WinHeight < minWinHeight {
+		return
+	}
+
+	runtime.WindowSetSize(a.ctx, set.WinWidth, set.WinHeight)
 }
 
 func (a *App) init() error {

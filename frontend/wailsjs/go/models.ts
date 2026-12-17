@@ -274,6 +274,8 @@ export namespace store {
 	    port: number;
 	    receiveDir: string;
 	    fontScale?: number;
+	    winWidth?: number;
+	    winHeight?: number;
 	
 	    static createFrom(source: any = {}) {
 	        return new Settings(source);
@@ -285,6 +287,8 @@ export namespace store {
 	        this.port = source["port"];
 	        this.receiveDir = source["receiveDir"];
 	        this.fontScale = source["fontScale"];
+	        this.winWidth = source["winWidth"];
+	        this.winHeight = source["winHeight"];
 	    }
 	}
 

@@ -57,6 +57,8 @@ type Settings struct {
 	Port       int    `json:"port"`
 	ReceiveDir string `json:"receiveDir"`
 	FontScale  int    `json:"fontScale,omitempty"` // ui zoom in percent, 0 means 100
+	WinWidth   int    `json:"winWidth,omitempty"`  // last window width in pixels, 0 means default
+	WinHeight  int    `json:"winHeight,omitempty"` // last window height in pixels, 0 means default
 }
 
 type data struct {

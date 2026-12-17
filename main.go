@@ -26,6 +26,7 @@ func main() {
 		AssetServer:      &assetserver.Options{Assets: assets},
 		DragAndDrop:      &options.DragAndDrop{EnableFileDrop: true},
 		OnStartup:        app.startup,
+		OnBeforeClose:    app.beforeClose,
 		OnShutdown:       app.shutdown,
 		Bind:             []any{app},
 		Linux:            &linux.Options{ProgramName: "tranceport"},
