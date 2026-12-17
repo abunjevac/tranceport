@@ -1,5 +1,7 @@
 # tranceport
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Personal desktop app to send text and files between your own laptops over the LAN (or a VPN such as Tailscale). Peer-to-peer, no account, no server. Built with Wails v2 (v2.17.3), Go and React/TypeScript.
 
 ## Build prerequisites
@@ -85,6 +87,6 @@ Automated (`task test`, race detector on): two-node pairing, closed/expired wind
 
 Not done on real hardware: Windows build run, Explorer clipboard, Dolphin paste, two physical laptops, multicast-disabled network (manual connect is covered only on loopback).
 
-## Copyright
+## License
 
-Copyright 2026 Alan Bunjevac
+[MIT](LICENSE) © Alan Bunjevac
