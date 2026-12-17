@@ -94,6 +94,7 @@ interface Bindings {
   Forget(peerId: string): Promise<void>;
   Ping(peerId: string): Promise<string>;
   AddPeerAddress(peerId: string, input: string): Promise<void>;
+  MovePeer(peerId: string, direction: number): Promise<void>;
   SendText(peerId: string, text: string): Promise<void>;
   SendFiles(peerId: string, paths: string[]): Promise<void>;
   Retry(id: string): Promise<void>;

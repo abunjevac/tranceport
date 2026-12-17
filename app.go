@@ -392,6 +392,23 @@ func (a *App) AddPeerAddress(peerID, input string) error {
 	return nil
 }
 
+// MovePeer reorders a paired device; direction is -1 for up and 1 for down, and the first device is the default.
+func (a *App) MovePeer(peerID string, direction int) error {
+	if err := a.ready(); err != nil {
+		return err
+	}
+
+	if direction != -1 && direction != 1 {
+		return fmt.Errorf("move-peer: invalid direction %d", direction)
+	}
+
+	if err := a.st.MovePeer(peerID, direction); err != nil {
+		return fmt.Errorf("move-peer: %w", err)
+	}
+
+	return nil
+}
+
 func (a *App) SendText(peerID, text string) error {
 	if err := a.ready(); err != nil {
 		return err

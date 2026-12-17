@@ -25,6 +25,8 @@ export function GetState():Promise<main.State>;
 
 export function MarkRead():Promise<void>;
 
+export function MovePeer(arg1:string,arg2:number):Promise<void>;
+
 export function OpenFile(arg1:string):Promise<void>;
 
 export function OpenPairing():Promise<void>;

@@ -79,3 +79,60 @@ func TestMarkAllRead(t *testing.T) {
 		t.Fatal("unread flag survived restart")
 	}
 }
+
+func TestMovePeer(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "state.json")
+
+	s, err := Open(path, Settings{Name: "n", Port: 48200, ReceiveDir: "/r"})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, id := range []string{"a", "b", "c"} {
+		if err = s.AddPeer(Peer{ID: id, Name: id}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	order := func(st *Store) string {
+		var out string
+
+		for _, p := range st.Peers() {
+			out += p.ID
+		}
+
+		return out
+	}
+
+	steps := []struct {
+		id    string
+		delta int
+		want  string
+	}{
+		{"c", -1, "acb"},
+		{"c", -5, "cab"}, // clamped to the top
+		{"c", -1, "cab"}, // already first
+		{"a", 1, "cba"},
+		{"a", 1, "cba"},  // already last
+		{"zz", 1, "cba"}, // unknown id
+	}
+
+	for _, st := range steps {
+		if err = s.MovePeer(st.id, st.delta); err != nil {
+			t.Fatal(err)
+		}
+
+		if got := order(s); got != st.want {
+			t.Fatalf("move %s %d: got %s, want %s", st.id, st.delta, got, st.want)
+		}
+	}
+
+	s2, err := Open(path, Settings{})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if got := order(s2); got != "cba" {
+		t.Fatalf("order after reopen: got %s", got)
+	}
+}

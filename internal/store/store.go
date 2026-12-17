@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 )
@@ -194,6 +195,36 @@ func (s *Store) RemovePeer(id string) error {
 	}
 
 	s.d.Peers = kept
+	if err := s.saveLocked(); err != nil {
+		s.d.Peers = old
+
+		return err
+	}
+
+	return nil
+}
+
+// MovePeer shifts a peer by delta positions, clamped to the list bounds; the first peer is the default.
+func (s *Store) MovePeer(id string, delta int) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	from := slices.IndexFunc(s.d.Peers, func(p Peer) bool { return p.ID == id })
+	if from < 0 {
+		return nil
+	}
+
+	to := min(max(from+delta, 0), len(s.d.Peers)-1)
+	if to == from {
+		return nil
+	}
+
+	old := slices.Clone(s.d.Peers)
+	p := s.d.Peers[from]
+
+	s.d.Peers = slices.Delete(s.d.Peers, from, from+1)
+	s.d.Peers = slices.Insert(s.d.Peers, to, p)
+
 	if err := s.saveLocked(); err != nil {
 		s.d.Peers = old
 

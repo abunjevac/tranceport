@@ -34,7 +34,7 @@ export function Devices({ state, unread, selectedId, onSelect, onChanged, notify
       <h2>Paired devices</h2>
       {state.peers.length === 0 && <p className="muted">No paired devices yet.</p>}
       <ul>
-        {state.peers.map((p) => (
+        {state.peers.map((p, i) => (
           <li key={p.id} className={p.id === selectedId ? 'selected' : ''}>
             <button type="button" className="device" onClick={() => onSelect(p.id)}>
               <span className={p.nearby ? 'dot on' : 'dot'} title={p.nearby ? 'visible on the network' : 'not seen via discovery'} />
@@ -42,6 +42,22 @@ export function Devices({ state, unread, selectedId, onSelect, onChanged, notify
               {unread[p.id] > 0 && <span className="count">{unread[p.id]}</span>}
             </button>
             <div className="row-actions">
+              <button
+                type="button"
+                disabled={i === 0}
+                onClick={() => run(() => api.MovePeer(p.id, -1))}
+                title="Move up; the first device is the default"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                disabled={i === state.peers.length - 1}
+                onClick={() => run(() => api.MovePeer(p.id, 1))}
+                title="Move down"
+              >
+                ↓
+              </button>
               <button type="button" onClick={() => run(async () => notify(`Reachable at ${await api.Ping(p.id)}`))}>
                 Check
               </button>

@@ -46,6 +46,10 @@ export function MarkRead() {
   return window['go']['main']['App']['MarkRead']();
 }
 
+export function MovePeer(arg1, arg2) {
+  return window['go']['main']['App']['MovePeer'](arg1, arg2);
+}
+
 export function OpenFile(arg1) {
   return window['go']['main']['App']['OpenFile'](arg1);
 }
