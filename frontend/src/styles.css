@@ -379,3 +379,8 @@ form {
 .confirm-bar .row {
   margin: 0;
 }
+
+.copyright {
+  text-align: center;
+  margin: 16px 0 4px;
+}

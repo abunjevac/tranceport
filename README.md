@@ -84,3 +84,7 @@ File picker and drag and drop work everywhere. Received text is only copied when
 Automated (`task test`, race detector on): two-node pairing, closed/expired window, reused window, five-attempt limit, rate limit, acceptance required, unpaired and certificate-less clients, wrong server key, relayed-pairing fingerprint mismatch, Forget revoking a live connection, pairing surviving restart and IP change, text both directions, zero-byte, Unicode and spaced names, duplicate names, bad checksum/size, interrupted upload leaving no partial or inbox record, retry after lost acknowledgment, address and filename parsing.
 
 Not done on real hardware: Windows build run, Explorer clipboard, Dolphin paste, two physical laptops, multicast-disabled network (manual connect is covered only on loopback).
+
+## Copyright
+
+Copyright 2026 Alan Bunjevac

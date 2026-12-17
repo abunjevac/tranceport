@@ -94,6 +94,7 @@ export function SettingsPanel({ state, fontScale, onChanged, notify }: Props) {
         </ul>
         <p className="muted small">{caps.note}</p>
       </div>
+      <p className="muted small copyright">Copyright 2026 Alan Bunjevac</p>
     </section>
   );
 }
