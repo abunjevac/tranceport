@@ -26,6 +26,20 @@ tasks:
     cmds:
       - wails build -platform windows/amd64
 
+  build:darwin:
+    desc: Build the universal macOS app into build/bin/tranceport.app (run on a Mac)
+    platforms: [darwin]
+    cmds:
+      - wails build -platform darwin/universal
+
+  package:darwin:
+    desc: Build the macOS app and zip it into build/bin/tranceport-macos.zip (run on a Mac)
+    platforms: [darwin]
+    deps: [build:darwin]
+    cmds:
+      - rm -f build/bin/tranceport-macos.zip
+      - ditto -c -k --keepParent build/bin/tranceport.app build/bin/tranceport-macos.zip
+
   install:linux:
     desc: Build and install the binary to ~/.local/bin with a desktop entry and icon (Wayland needs these for the app icon)
     deps: [build:linux]
@@ -39,7 +53,7 @@ tasks:
       - gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor || true
 
   build:
-    desc: Build for Linux and Windows
+    desc: Build for Linux and Windows (macOS needs a Mac, use build:darwin)
     cmds:
       - task: build:linux
       - task: build:windows
