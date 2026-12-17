@@ -107,9 +107,7 @@ export function App() {
             </button>
           ))}
         </nav>
-        {tab === 'send' && (
-          <Composer peer={peer} focusTick={focusTick} caps={state.clipboard} notify={notify} onSent={() => setTab('activity')} />
-        )}
+        {tab === 'send' && <Composer peer={peer} focusTick={focusTick} caps={state.clipboard} notify={notify} />}
         {tab === 'activity' && <Activity state={state} progress={progress} notify={notify} onReply={reply} />}
         {tab === 'settings' && <SettingsPanel state={state} fontScale={fontScale} onChanged={refresh} notify={notify} />}
       </main>

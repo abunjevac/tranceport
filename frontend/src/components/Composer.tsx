@@ -8,10 +8,9 @@ interface Props {
   caps: ClipboardCaps;
   focusTick: number;
   notify: (msg: string) => void;
-  onSent: () => void;
 }
 
-export function Composer({ peer, caps, focusTick, notify, onSent }: Props) {
+export function Composer({ peer, caps, focusTick, notify }: Props) {
   const [text, setText] = useState('');
   const [files, setFiles] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
@@ -78,7 +77,7 @@ export function Composer({ peer, caps, focusTick, notify, onSent }: Props) {
 
       setText('');
       setFiles([]);
-      onSent();
+      notify(`Sent to ${peer.name}`);
     } catch (e) {
       notify(errText(e));
     }
