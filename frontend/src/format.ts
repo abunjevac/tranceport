@@ -15,8 +15,17 @@ export function formatSize(n: number | undefined): string {
   return `${i === 0 ? v : v.toFixed(1)} ${units[i]}`;
 }
 
+const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// formatTime renders local time as mm-dd-yyyy hh:mm:ss (Dow)
 export function formatTime(iso: string): string {
-  return new Date(iso).toLocaleString();
+  const d = new Date(iso);
+  const date = `${pad(d.getMonth() + 1)}-${pad(d.getDate())}-${d.getFullYear()}`;
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+  return `${date} ${time} (${weekdays[d.getDay()]})`;
 }
 
 export function baseName(path: string): string {
