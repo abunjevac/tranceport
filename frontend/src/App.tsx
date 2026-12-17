@@ -81,8 +81,26 @@ export function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h1>tranceport</h1>
+        <div className="brand">
+          <svg className="brand-mark" viewBox="0 0 1024 1024" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#7aa2ff" />
+                <stop offset="1" stopColor="#2f4fc9" />
+              </linearGradient>
+            </defs>
+            <rect width="1024" height="1024" rx="224" fill="url(#brand-bg)" />
+            <g fill="none" strokeWidth="76" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M262 372H742M610 262L760 372L610 482" stroke="#fff" />
+              <g opacity="0.62" stroke="#fff">
+                <path d="M762 652H282M414 542L264 652L414 762" />
+              </g>
+            </g>
+          </svg>
+          <h1>Tranceport</h1>
+        </div>
         <div className="self">
+          <span className="self-label">This device</span>
           <strong>{state.self.name}</strong>
           <span className="muted">port {state.self.port}</span>
         </div>

@@ -20,7 +20,7 @@ func main() {
 	app := NewApp()
 
 	err := wails.Run(&options.App{
-		Title:            "tranceport",
+		Title:            "Tranceport",
 		Width:            980,
 		Height:           720,
 		MinWidth:         760,
