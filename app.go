@@ -68,6 +68,7 @@ type SelfView struct {
 	Name        string `json:"name"`
 	Fingerprint string `json:"fingerprint"`
 	Port        int    `json:"port"`
+	Version     string `json:"version"`
 }
 
 // State is everything the UI renders.
@@ -94,6 +95,9 @@ const (
 )
 
 // envDataDir overrides the data directory so a second instance can run on the same machine.
+
+// version is the app version, overridable at build time with -ldflags "-X main.version=...".
+var version = "0.1.0"
 
 const envDataDir = "TRANCEPORT_DATA_DIR"
 
@@ -197,7 +201,7 @@ func (a *App) GetState() State {
 
 	set := a.st.Settings()
 	s.Settings = set
-	s.Self = SelfView{ID: a.id.ID, Name: set.Name, Fingerprint: identity.FormatFingerprint(a.id.ID), Port: set.Port}
+	s.Self = SelfView{ID: a.id.ID, Name: set.Name, Fingerprint: identity.FormatFingerprint(a.id.ID), Port: set.Port, Version: version}
 	s.Pairing = a.node.PairingView()
 
 	if items := a.st.Items(); items != nil {

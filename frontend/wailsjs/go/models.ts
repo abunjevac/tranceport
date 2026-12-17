@@ -64,6 +64,7 @@ export namespace main {
 	    name: string;
 	    fingerprint: string;
 	    port: number;
+	    version: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new SelfView(source);
@@ -75,6 +76,7 @@ export namespace main {
 	        this.name = source["name"];
 	        this.fingerprint = source["fingerprint"];
 	        this.port = source["port"];
+	        this.version = source["version"];
 	    }
 	}
 	export class State {

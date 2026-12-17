@@ -6,5 +6,6 @@
   "frontend:build": "pnpm run build",
   "frontend:dev:watcher": "pnpm run dev",
   "frontend:dev:serverUrl": "auto",
+  "info": { "productVersion": "0.1.0" },
   "author": { "name": "tranceport" }
 }

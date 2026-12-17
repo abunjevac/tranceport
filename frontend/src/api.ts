@@ -58,7 +58,7 @@ export interface ClipboardCaps {
 }
 
 export interface AppState {
-  self: { id: string; name: string; fingerprint: string; port: number };
+  self: { id: string; name: string; fingerprint: string; port: number; version: string };
   settings: Settings;
   peers: PeerView[];
   nearby: NearbyView[];

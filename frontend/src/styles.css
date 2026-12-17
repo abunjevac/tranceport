@@ -78,6 +78,11 @@ ul {
   height: 32px;
   flex: none;
 }
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
 .brand h1 {
   margin: 0;
   font-size: 1.25em;

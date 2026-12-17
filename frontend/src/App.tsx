@@ -97,7 +97,10 @@ export function App() {
               </g>
             </g>
           </svg>
-          <h1>Tranceport</h1>
+          <div className="brand-text">
+            <h1>Tranceport</h1>
+            <span className="muted small">v{state.self.version}</span>
+          </div>
         </div>
         <div className="self">
           <span className="self-label">This device</span>
